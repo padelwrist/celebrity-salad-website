@@ -47,6 +47,8 @@ try {
           const rows=await page.locator('.v3-round').evaluateAll(els=>els.map(e=>Math.round(e.getBoundingClientRect().top)));
           if(rows.length!==3||new Set(rows).size!==1)errors.push('Desktop round cards do not share a row');
         }
+        const brandBox=await page.locator('header .brand').boundingBox();
+        if(!brandBox||brandBox.width<(width<600?170:width<840?185:215)||brandBox.y<12)errors.push('Header wordmark size or top padding');
         const visual=await page.evaluate(()=>({
           overflow:document.documentElement.scrollWidth>innerWidth+1,
           brokenImages:[...document.images].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src),
