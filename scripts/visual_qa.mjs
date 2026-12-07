@@ -58,8 +58,9 @@ try {
           const rows=await page.locator('.v3-round').evaluateAll(els=>els.map(e=>Math.round(e.getBoundingClientRect().top)));
           if(rows.length!==3||new Set(rows).size!==1)errors.push('Desktop round cards do not share a row');
         }
-        const colours=await page.locator('header nav a').evaluateAll(els=>els.map(a=>({colour:getComputedStyle(a).color,current:a.hasAttribute('aria-current')})));
-        if(colours.some(a=>a.colour!==(a.current?'rgb(201, 255, 59)':'rgb(250, 249, 252)')))errors.push('Inconsistent navigation colours');
+        await page.mouse.move(1,1);
+        const colours=await page.locator('header nav a').evaluateAll(els=>els.map(a=>({label:a.textContent,colour:getComputedStyle(a).color,current:a.hasAttribute('aria-current'),hover:a.matches(':hover'),focus:a.matches(':focus-visible')})));
+        if(colours.some(a=>a.colour!==((a.current||a.hover||a.focus)?'rgb(201, 255, 59)':'rgb(250, 249, 252)')))errors.push('Inconsistent navigation colours: '+JSON.stringify(colours));
         const brandBox=await page.locator('header .brand').boundingBox();
         if(!brandBox||brandBox.width<(width<600?170:width<840?185:215)||brandBox.y<12)errors.push('Header wordmark size or top padding');
         const visual=await page.evaluate(()=>({

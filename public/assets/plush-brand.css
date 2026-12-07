@@ -86,3 +86,7 @@ body header.site-header nav.site-nav a:is(:hover,:focus-visible,[aria-current]),
 .plush-stage .v3-stage-card>.v3-stage-label,.plush-stage .v3-stage-card>.v3-stage-name,.plush-stage .v3-stage-card>.v3-stage-note{align-self:center!important;text-align:center!important;margin-inline:auto!important;max-width:100%}
 .plush-stage .v3-stage-card>.v3-stage-note{max-width:min(100%,36ch)}
 .plush-stage .v3-stage-card>.v3-round-tabs{width:100%;justify-content:center!important}
+
+/* Shared primary navigation: explicit ID overrides the old page-specific cascade. */
+#primary-navigation a{color:#faf9fc!important;background:transparent!important;transition:none!important}
+#primary-navigation a[aria-current],#primary-navigation a:hover,#primary-navigation a:focus-visible{color:#c9ff3b!important;background:#1d1923!important}

@@ -26,7 +26,17 @@ def main():
                 path = ROOT / "public" / url.removeprefix(HOST).strip("/") / "index.html"
                 if marker in path.read_bytes() and marker not in fetch(url):
                     raise RuntimeError(f"Brand release not yet deployed: {url}")
-            print(f"Verified deployed sitemap and {len(expected)} canonical URLs")
+            # A style-only release must not pass on a previous HTML deployment.
+            home = fetch(HOST + "/")
+            if b"plush-brand.css?v=nav-centred-3" not in home or b"favicon.svg?v=plush-2" not in home:
+                raise RuntimeError("Production navigation and favicon release not yet deployed")
+            css = fetch(HOST + "/assets/plush-brand.css?v=nav-centred-3")
+            if b"Centre the complete sample game card" not in css or b"#primary-navigation a[aria-current]" not in css:
+                raise RuntimeError("Production shared stylesheet not yet deployed")
+            favicon = fetch(HOST + "/favicon.svg?v=plush-2")
+            if b"Celebrity Salad lettuce" not in favicon or b"<rect" in favicon:
+                raise RuntimeError("Production transparent favicon not yet deployed")
+            print(f"Verified deployed sitemap and {len(expected)} canonical URLs; shared navigation, centred sample card and transparent favicon")
             return
         except Exception as error:
             print(f"Release check {attempt + 1}/18: {error}", flush=True)
