@@ -29,12 +29,19 @@ try {
           if(path==='/') await page.screenshot({path:'qa-output/consent-'+width+'.png'});
           await reject.click();
         }
-        if(width<600&&path==='/'){
-          const toggle=page.getByRole('button',{name:'Open navigation'});
+        if(width<600){
+          // The accessible name changes from Open to Close after activation;
+          // keep the same stable locator for the state assertions.
+          const toggle=page.locator('header .mobile-nav-toggle');
+          if(await toggle.getAttribute('aria-label')!=='Open navigation')errors.push('Incorrect closed menu label');
           await toggle.click();
-          if(await toggle.getAttribute('aria-expanded')!=='true')errors.push('Menu failed to open');
+          if(await toggle.getAttribute('aria-expanded')!=='true'||await toggle.getAttribute('aria-label')!=='Close navigation')errors.push('Menu failed to open');
           await page.keyboard.press('Escape');
-          if(await toggle.getAttribute('aria-expanded')!=='false')errors.push('Escape failed to close');
+          if(await toggle.getAttribute('aria-expanded')!=='false'||await toggle.getAttribute('aria-label')!=='Open navigation'||!await toggle.evaluate(e=>e===document.activeElement))errors.push('Escape failed to close or restore focus');
+        }
+        if(path==='/'&&width>=840){
+          const rows=await page.locator('.v3-round').evaluateAll(els=>els.map(e=>Math.round(e.getBoundingClientRect().top)));
+          if(rows.length!==3||new Set(rows).size!==1)errors.push('Desktop round cards do not share a row');
         }
         const visual=await page.evaluate(()=>({
           overflow:document.documentElement.scrollWidth>innerWidth+1,
@@ -60,4 +67,14 @@ try {
 }finally{await browser.close();await writeFile('qa-output/report.json',JSON.stringify(results,null,2));}
 const failed=results.filter(r=>r.errors.length||r.axe.some(v=>['serious','critical'].includes(v.impact)));
 console.log('Checked '+results.length+' page/viewport combinations; '+failed.length+' need attention.');
-if(failed.length)process.exitCode=1;
+if(failed.length){
+  const grouped=new Map();
+  for(const r of failed){
+    for(const e of r.errors){const key='Error: '+e;grouped.set(key,(grouped.get(key)||0)+1);}
+    for(const v of r.axe.filter(v=>['serious','critical'].includes(v.impact))){
+      for(const n of v.nodes){const key=v.id+' '+JSON.stringify(n.target)+' '+n.summary;grouped.set(key,(grouped.get(key)||0)+1);}
+    }
+  }
+  for(const [key,count] of grouped)console.log(count+' occurrence(s): '+key);
+  process.exitCode=1;
+}

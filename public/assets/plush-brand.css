@@ -53,3 +53,11 @@ footer,.site-footer{background:var(--plush-bg)!important;border-top-color:var(--
 @media(max-width:839px){.v3-rounds{grid-template-columns:1fr!important}.v3-round{min-height:0!important}.round-character{width:136px}.plush-cast-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.plush-cast-copy,.plush-family{grid-column:1/-1}.plush-family{max-width:560px;justify-self:center}.plush-packs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-cast{max-width:360px}}
 @media(max-width:599px){:root{--type-display-lg:clamp(36px,9.5vw,46px);--type-display-md:clamp(30px,8vw,38px)}.js header .site-nav,.js .topbar header .site-nav{background:var(--plush-panel)!important;border-color:var(--plush-line)!important}.brand{width:96px!important;height:48px!important}.js header .site-nav a{border-bottom-color:var(--plush-line)!important}.plush-cast-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.plush-pack{padding:8px;border-radius:16px}.plush-pack figcaption{font-size:14px}.plush-stage .v3-stage-card{padding:16px!important}.v3-actions .button{width:100%;text-align:center}.guide-character{width:136px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Release QA: remove residual Garden Flash surfaces and restore the desktop round grid. */
+.topbar header nav.site-nav{background:transparent!important}
+.v3-rounds .v3-round{grid-column:auto!important;min-width:0}
+.v3-stage.plush-stage,.hero-cast{isolation:auto}
+.hero-cast img{mix-blend-mode:screen}
+.game-table:focus-visible,.alt-table:focus-visible{outline:3px solid var(--plush-leaf);outline-offset:4px}
+@media(max-width:599px){.js .topbar header nav.site-nav{background:var(--plush-panel)!important}}

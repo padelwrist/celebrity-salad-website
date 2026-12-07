@@ -117,6 +117,22 @@ document.documentElement.classList.add('js');
     });
   }
 
+  // The compact table is its own horizontal scrolling surface. Expose it
+  // to keyboard users only when its content actually overflows.
+  function updateScrollableTables() {
+    document.querySelectorAll('.game-table, .alt-table').forEach((table) => {
+      if (table.scrollWidth > table.clientWidth + 1) {
+        table.setAttribute('tabindex', '0');
+      } else {
+        table.removeAttribute('tabindex');
+      }
+    });
+  }
+  window.addEventListener('resize', updateScrollableTables);
+  window.addEventListener('load', updateScrollableTables);
+  if (document.fonts) document.fonts.ready.then(updateScrollableTables);
+  updateScrollableTables();
+
   addSkipLink();
   addMobileNavigation();
   addBreadcrumbs();
