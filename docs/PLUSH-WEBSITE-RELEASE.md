@@ -11,3 +11,6 @@ Original artwork and Inter font are copied from app release/1.1-final-polish at 
 
 ## First browser QA and remediation (7 December 2026)
 Run 47870761419: static canonical and sitemap validation passed; browser execution completed 105 combinations, 88 required attention (80 navigation colour-contrast, 7 compact scrollable tables, 1 test locator timeout caused by the changing accessible menu label). Screenshot inspection also identified the legacy coral navigation surface, stacked desktop round cards, and black image rectangles caused by isolated blending. The follow-up commit addresses these issues and adds stable menu assertions on every compact page, a desktop round-grid regression and actionable CI failure logging. Verification is pending the subsequent QA run; do not treat remediation as a pass until the results are available.
+
+## Second browser QA
+Run 47872312556: 81 combinations still failed: 80 due to the inherited `.js .topbar header .site-nav` coral rule outside its intended media query and one due to a legacy comparison table. The next revision explicitly overrides the original selector at all widths, covers every scrollable table, checks unobscured mobile menu links, and asserts Inter is loaded. The asset generation script retains original artwork and produces compressed web derivatives.

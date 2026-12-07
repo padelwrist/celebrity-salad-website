@@ -36,6 +36,10 @@ try {
           if(await toggle.getAttribute('aria-label')!=='Open navigation')errors.push('Incorrect closed menu label');
           await toggle.click();
           if(await toggle.getAttribute('aria-expanded')!=='true'||await toggle.getAttribute('aria-label')!=='Close navigation')errors.push('Menu failed to open');
+          const menu=page.locator('header .site-nav');
+          if(!await menu.isVisible())errors.push('Mobile navigation not visible');
+          const menuLinks=await menu.locator('a').evaluateAll(links=>links.map(a=>{const r=a.getBoundingClientRect();const e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!e&&(e===a||a.contains(e));}));
+          if(menuLinks.some(v=>!v))errors.push('Mobile navigation link obscured');
           await page.keyboard.press('Escape');
           if(await toggle.getAttribute('aria-expanded')!=='false'||await toggle.getAttribute('aria-label')!=='Open navigation'||!await toggle.evaluate(e=>e===document.activeElement))errors.push('Escape failed to close or restore focus');
         }
@@ -47,8 +51,12 @@ try {
           overflow:document.documentElement.scrollWidth>innerWidth+1,
           brokenImages:[...document.images].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src),
           brand:document.querySelector('meta[name="celebrity-salad-brand"]')?.content,
-          heading:document.querySelectorAll('h1').length
+          heading:document.querySelectorAll('h1').length,
+          inter:document.fonts.check('700 16px Inter'),
+          fontFamily:getComputedStyle(document.querySelector('h1')).fontFamily,
+          transferBytes:performance.getEntriesByType('resource').reduce((sum,r)=>sum+r.transferSize,0)
         }));
+        if(!visual.inter||!visual.fontFamily.toLowerCase().includes('inter'))errors.push('Inter missing');
         if(visual.overflow) errors.push('Horizontal overflow');
         if(visual.brokenImages.length) errors.push('Broken images: '+visual.brokenImages.join(', '));
         if(visual.brand!=='plush-2026-12'||visual.heading!==1)errors.push('Brand or H1 missing');

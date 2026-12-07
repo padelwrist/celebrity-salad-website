@@ -9,11 +9,17 @@ jobs:
   static-and-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Generate optimised website assets
+        run: |
+          python3 -m pip install Pillow 'fonttools[woff]'
+          python3 scripts/optimise_assets.py
       - name: Validate canonical pages and sitemap
         run: python3 scripts/verify_site.py
       - name: Install open-source browser QA dependencies
@@ -31,6 +37,23 @@ jobs:
           exit 1
       - name: Verify all pages across five widths
         run: node scripts/visual_qa.mjs
+      - name: Publish verified derivatives to the same trusted release branch
+        if: success() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/plush-brand-seo-geo'
+        env:
+          RELEASE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch origin codex/plush-brand-seo-geo
+          test "$(git rev-parse origin/codex/plush-brand-seo-geo)" = "$RELEASE_HEAD"
+          git add public/assets/plush/web
+          if git diff --cached --quiet; then exit 0; fi
+          git stash push --staged -m verified-web-derivatives
+          git switch --detach "$RELEASE_HEAD"
+          git stash pop
+          git add public/assets/plush/web
+          git config user.name "Celebrity Salad Asset Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Publish verified optimised Plush assets"
+          git push origin HEAD:refs/heads/codex/plush-brand-seo-geo
       - name: Upload screenshots and accessibility results
         if: always()
         uses: actions/upload-artifact@v4

@@ -120,8 +120,8 @@ document.documentElement.classList.add('js');
   // The compact table is its own horizontal scrolling surface. Expose it
   // to keyboard users only when its content actually overflows.
   function updateScrollableTables() {
-    document.querySelectorAll('.game-table, .alt-table').forEach((table) => {
-      if (table.scrollWidth > table.clientWidth + 1) {
+    document.querySelectorAll('table').forEach((table) => {
+      if (['auto','scroll'].includes(getComputedStyle(table).overflowX) || table.scrollWidth > table.clientWidth + 1) {
         table.setAttribute('tabindex', '0');
       } else {
         table.removeAttribute('tabindex');

@@ -1,5 +1,5 @@
 /* Plush identity, taken from release/1.1-final-polish. Shared Material 3 grid remains intact. */
-@font-face{font-family:Inter;src:url('/assets/plush/Inter.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url('/assets/plush/web/Inter.woff2') format('woff2'),url('/assets/plush/Inter.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
 :root{color-scheme:dark;--plush-bg:#090909;--plush-panel:#131313;--plush-raised:#1d1923;--plush-text:#faf9fc;--plush-muted:#bababd;--plush-line:#3b3542;--plush-leaf:#c9ff3b;--plush-mint:#85edb5;--plush-onion:#cfa1ff;--plush-coral:#ff6952;--plush-gold:#ffd17d;--plush-midnight:#2b1f47;--plush-prism:linear-gradient(110deg,#8c70ff,#85edb5,#ffd17d,#ff6952,#cfa1ff);--ink:var(--plush-text);--cream:var(--plush-bg);--cream-deep:var(--plush-panel);--white:var(--plush-panel);--muted:var(--plush-muted);--line:var(--plush-line);--tomato:var(--plush-coral);--lemon:var(--plush-leaf);--gold:var(--plush-gold);--cucumber:var(--plush-mint);--onion:var(--plush-onion);--carrot:var(--plush-gold);--aubergine:#5233a1;--violet:var(--plush-onion);--violet-soft:var(--plush-raised);--violet-dark:var(--plush-bg);--blue:var(--plush-mint);--green:var(--plush-mint);--orange:var(--plush-gold);--coral:var(--plush-coral);--studio-display:Inter,system-ui,sans-serif;--studio-body:Inter,system-ui,sans-serif;--font-body:var(--studio-body);--font-display:var(--studio-display);--shadow-card:0 8px 24px #0008;--type-display-lg:clamp(40px,5vw,68px);--type-display-lg-line:1.04;--type-display-md:clamp(32px,4vw,48px);--type-display-md-line:1.1}
 body,body.home-v3{background:var(--plush-bg);color:var(--plush-text)}
 a{color:var(--plush-onion)}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--plush-leaf)!important;outline-offset:4px!important}
@@ -55,9 +55,12 @@ footer,.site-footer{background:var(--plush-bg)!important;border-top-color:var(--
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* Release QA: remove residual Garden Flash surfaces and restore the desktop round grid. */
-.topbar header nav.site-nav{background:transparent!important}
+.js .topbar header .site-nav{background:transparent!important;border-bottom-color:transparent!important}
 .v3-rounds .v3-round{grid-column:auto!important;min-width:0}
 .v3-stage.plush-stage,.hero-cast{isolation:auto}
 .hero-cast img{mix-blend-mode:screen}
-.game-table:focus-visible,.alt-table:focus-visible{outline:3px solid var(--plush-leaf);outline-offset:4px}
-@media(max-width:599px){.js .topbar header nav.site-nav{background:var(--plush-panel)!important}}
+table:focus-visible{outline:3px solid var(--plush-leaf);outline-offset:4px}
+@media(max-width:599px){.js .topbar header .site-nav{background:var(--plush-panel)!important;border-bottom-color:var(--plush-line)!important}.topbar:has(header.nav-open){overflow:visible}.topbar header.nav-open{z-index:100}}
+
+/* Retain accessible contrast for legacy comparison tables. */
+.compare th,.compare td{background:var(--plush-panel)!important;color:var(--plush-text)!important;border-color:var(--plush-line)!important}
