@@ -14,3 +14,5 @@ Run 47870761419: static canonical and sitemap validation passed; browser executi
 
 ## Second browser QA
 Run 47872312556: 81 combinations still failed: 80 due to the inherited `.js .topbar header .site-nav` coral rule outside its intended media query and one due to a legacy comparison table. The next revision explicitly overrides the original selector at all widths, covers every scrollable table, checks unobscured mobile menu links, and asserts Inter is loaded. The asset generation script retains original artwork and produces compressed web derivatives.
+
+The asset preparation workflow writes only to the named review branch and exports the exact source for independent verification. It does not deploy production. The normal QA workflow remains read-only. Remove the temporary preparation workflow before merging.
