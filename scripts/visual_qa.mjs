@@ -29,6 +29,10 @@ try {
           if(path==='/') await page.screenshot({path:'qa-output/consent-'+width+'.png'});
           await reject.click();
         }
+        const links=await page.locator('header nav a').evaluateAll(els=>els.map(a=>[a.textContent.trim(),a.getAttribute('href')]));
+        if(JSON.stringify(links)!==JSON.stringify([['How it works','/#how-it-works'],['Packs','/#packs'],['Rules','/how-to-play-celebrity-salad/'],['Guides','/guides/']]))errors.push('Inconsistent primary navigation');
+        const favicon=await page.locator('link[rel="icon"]').first().getAttribute('href');
+        if(favicon!=='/favicon.svg?v=plush-2')errors.push('Incorrect favicon');
         if(width<600){
           // The accessible name changes from Open to Close after activation;
           // keep the same stable locator for the state assertions.
@@ -43,10 +47,20 @@ try {
           await page.keyboard.press('Escape');
           if(await toggle.getAttribute('aria-expanded')!=='false'||await toggle.getAttribute('aria-label')!=='Open navigation'||!await toggle.evaluate(e=>e===document.activeElement))errors.push('Escape failed to close or restore focus');
         }
+        if(path==='/'){
+          const alignment=await page.locator('.plush-stage .v3-stage-card').evaluate(card=>{
+            const r=card.getBoundingClientRect(), center=r.left+r.width/2;
+            return [...card.children].map(e=>{const b=e.getBoundingClientRect();return {name:e.className,offset:Math.abs(b.left+b.width/2-center),text:getComputedStyle(e).textAlign};});
+          });
+          if(alignment.some(a=>a.offset>1.5||a.text!=='center'))errors.push('Sample game card content not centred: '+JSON.stringify(alignment));
+        }
         if(path==='/'&&width>=840){
           const rows=await page.locator('.v3-round').evaluateAll(els=>els.map(e=>Math.round(e.getBoundingClientRect().top)));
           if(rows.length!==3||new Set(rows).size!==1)errors.push('Desktop round cards do not share a row');
         }
+        await page.mouse.move(1,1);
+        const colours=await page.locator('header nav a').evaluateAll(els=>els.map(a=>({label:a.textContent,colour:getComputedStyle(a).color,current:a.hasAttribute('aria-current'),hover:a.matches(':hover'),focus:a.matches(':focus-visible')})));
+        if(colours.some(a=>a.colour!==((a.current||a.hover||a.focus)?'rgb(201, 255, 59)':'rgb(250, 249, 252)')))errors.push('Inconsistent navigation colours: '+JSON.stringify(colours));
         const brandBox=await page.locator('header .brand').boundingBox();
         if(!brandBox||brandBox.width<(width<600?170:width<840?185:215)||brandBox.y<12)errors.push('Header wordmark size or top padding');
         const visual=await page.evaluate(()=>({
