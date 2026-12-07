@@ -28,14 +28,18 @@ def main():
                     raise RuntimeError(f"Brand release not yet deployed: {url}")
             # A style-only release must not pass on a previous HTML deployment.
             home = fetch(HOST + "/")
-            if b"plush-brand.css?v=nav-centred-3" not in home or b"favicon.svg?v=plush-2" not in home:
+            if b"plush-brand.css?v=festive-growth-1" not in home or b"favicon.svg?v=plush-2" not in home:
                 raise RuntimeError("Production navigation and favicon release not yet deployed")
-            css = fetch(HOST + "/assets/plush-brand.css?v=nav-centred-3")
+            css = fetch(HOST + "/assets/plush-brand.css?v=festive-growth-1")
             if b"Centre the complete sample game card" not in css or b"#primary-navigation a[aria-current]" not in css:
                 raise RuntimeError("Production shared stylesheet not yet deployed")
             favicon = fetch(HOST + "/favicon.svg?v=plush-2")
             if b"Celebrity Salad lettuce" not in favicon or b"<rect" in favicon:
                 raise RuntimeError("Production transparent favicon not yet deployed")
+            if b"festive-tools.js?v=1" not in home or b'Christmas starts with a little chaos' not in home:
+                raise RuntimeError("Festive growth campaign not yet deployed")
+            if b"data-festive-generator" not in fetch(HOST + "/christmas-celebrity-name-ideas/"):
+                raise RuntimeError("Festive generator not yet deployed")
             print(f"Verified deployed sitemap and {len(expected)} canonical URLs; shared navigation, centred sample card and transparent favicon")
             return
         except Exception as error:
