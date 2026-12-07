@@ -47,6 +47,13 @@ try {
           await page.keyboard.press('Escape');
           if(await toggle.getAttribute('aria-expanded')!=='false'||await toggle.getAttribute('aria-label')!=='Open navigation'||!await toggle.evaluate(e=>e===document.activeElement))errors.push('Escape failed to close or restore focus');
         }
+        if(path==='/'){
+          const alignment=await page.locator('.plush-stage .v3-stage-card').evaluate(card=>{
+            const r=card.getBoundingClientRect(), center=r.left+r.width/2;
+            return [...card.children].map(e=>{const b=e.getBoundingClientRect();return {name:e.className,offset:Math.abs(b.left+b.width/2-center),text:getComputedStyle(e).textAlign};});
+          });
+          if(alignment.some(a=>a.offset>1.5||a.text!=='center'))errors.push('Sample game card content not centred: '+JSON.stringify(alignment));
+        }
         if(path==='/'&&width>=840){
           const rows=await page.locator('.v3-round').evaluateAll(els=>els.map(e=>Math.round(e.getBoundingClientRect().top)));
           if(rows.length!==3||new Set(rows).size!==1)errors.push('Desktop round cards do not share a row');
