@@ -1,0 +1,40 @@
+name: Website QA
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate canonical pages and sitemap
+        run: python3 scripts/verify_site.py
+      - name: Install open-source browser QA dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright axe-core wrangler
+          npx playwright install --with-deps chromium
+      - name: Start local Cloudflare Worker
+        run: |
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/celebrity-salad-worker.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8787/ > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/celebrity-salad-worker.log
+          exit 1
+      - name: Verify all pages across five widths
+        run: node scripts/visual_qa.mjs
+      - name: Upload screenshots and accessibility results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: celebrity-salad-website-qa
+          path: qa-output/
+          if-no-files-found: warn

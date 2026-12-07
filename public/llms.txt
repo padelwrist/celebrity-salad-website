@@ -4,6 +4,7 @@ Celebrity Salad is a face-to-face celebrity guessing game for parties, built for
 
 Official website: https://celebrity-salad.com/
 Available on the App Store (free download): https://apps.apple.com/us/app/celebrity-salad-party-game/id6811644325
+Artwork and curated pack overview: https://celebrity-salad.com/#packs
 Official rules: https://celebrity-salad.com/how-to-play-celebrity-salad/
 Guides hub: https://celebrity-salad.com/guides/
 Privacy policy: https://celebrity-salad.com/privacy/
@@ -17,6 +18,10 @@ Players privately submit celebrity names to create a shared pool called the Sala
 3. Act It — act the celebrity without speaking.
 
 Each correct guess scores one point. Scores carry across all three rounds. Reusing the same names is central to the game because earlier clues become shared memories that make the later rounds possible and funnier.
+
+## Game experience and artwork
+
+Celebrity Salad is a face-to-face party game, not a multiplayer game requiring separate devices. The website showcases the felt ingredient characters, rainbow-glow wordmark and themed celebrity packs. The characters are the game's visual identity; guessing rounds use celebrity names. The classic custom game is free, while curated packs are optional extras. Consult the App Store listing for current app availability and the app for pack purchase details.
 
 ## Current app format
 

@@ -158,6 +158,12 @@ export default {
           element.append(APP_STORE_BANNER, { html: true });
         },
       })
+      .on('link[rel="icon"]', {
+        element(element) {
+          element.setAttribute('href', '/assets/plush/lettuce.jpg');
+          element.setAttribute('type', 'image/jpeg');
+        },
+      })
       .on('footer nav', {
         element(element) {
           element.append(APP_STORE_FOOTER_LINK, { html: true });
