@@ -24,7 +24,7 @@ Keep these aligned with PadelWrist unless there is a clear product-specific reas
 - 12-column expanded grid, 8-column medium grid, 4-column compact grid
 - `24px` grid gap at expanded/medium, `16px` compact
 - major section rhythm of `120px` expanded, `96px` medium, `80px` compact
-- 72px desktop app bar, 68px medium, 64px compact
+- Celebrity Salad’s two-line wordmark uses a taller 144px desktop app bar, 120px medium and 112px compact, with explicit vertical padding; this is a product-specific exception
 - 48px minimum primary navigation targets
 - compact mobile menu pattern with an explicit menu control, Escape-to-close and keyboard support
 - visible skip-to-content link

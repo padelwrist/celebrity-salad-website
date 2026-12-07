@@ -64,3 +64,13 @@ table:focus-visible{outline:3px solid var(--plush-leaf);outline-offset:4px}
 
 /* Retain accessible contrast for legacy comparison tables. */
 .compare th,.compare td{background:var(--plush-panel)!important;color:var(--plush-text)!important;border-color:var(--plush-line)!important}
+
+/* Enlarged authentic wordmark with a dedicated, padded app bar at each width. */
+header,.site-header{min-height:144px!important;padding-block:24px!important;box-sizing:border-box}
+.brand{width:224px!important;height:96px!important}
+.brand img{object-fit:contain;object-position:left center}
+@media(max-width:839px){header,.site-header{min-height:120px!important;padding-block:16px!important}.brand{width:192px!important;height:88px!important}}
+@media(max-width:599px){header,.site-header{min-height:112px!important;padding-block:16px!important}.brand{width:176px!important;height:80px!important}}
+.article details{border-bottom:1px solid var(--plush-line);padding:8px 0}.article details summary{cursor:pointer;min-height:48px;display:list-item;padding:12px 0;color:var(--plush-leaf)}
+
+.seasonal-guides{margin-top:32px;padding:24px;border:1px solid var(--plush-line);border-radius:24px;background:var(--plush-panel)}.seasonal-guides a{display:inline-flex;align-items:center;min-height:48px;color:var(--plush-onion)}.seasonal-guides h3{margin:8px 0}
