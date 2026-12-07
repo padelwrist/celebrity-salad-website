@@ -7,6 +7,8 @@ on:
       - 'public/**'
       - 'scripts/generate_sitemap.py'
       - 'scripts/submit_indexnow.py'
+      - 'scripts/wait_for_deployment.py'
+      - 'worker/**'
       - '.github/workflows/search-index.yml'
       - '!public/sitemap.xml'
   workflow_dispatch:
@@ -53,6 +55,9 @@ jobs:
           git add public/sitemap.xml
           git commit -m "Update sitemap"
           git push
+
+      - name: Verify production release before submitting
+        run: python3 scripts/wait_for_deployment.py
 
       - name: Submit URLs to IndexNow
         shell: bash

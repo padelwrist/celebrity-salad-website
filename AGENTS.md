@@ -35,19 +35,14 @@ Keep these aligned with PadelWrist unless there is a clear product-specific reas
 - footer aligned to the same responsive grid as the rest of the page
 - consent controls following the same component anatomy and accessibility rules
 
-Do not copy PadelWrist's dark theme, sports photography, Montserrat branding or product-specific component styling into Celebrity Salad. Do not reintroduce legacy Stage Violet as a reusable interface colour; any purple inside the authored wordmark is asset-local.
+Do not copy PadelWrist's dark theme, sports photography, Montserrat branding or product-specific component styling into Celebrity Salad. The Plush release identity from the app release/1.1-final-polish branch supersedes the earlier Garden Flash brand on the web.
 
 ## Brand that stays fixed
 
-- Garden Flash palette: Ink, Cream, Tomato, Lemon, Cucumber, Onion and Aubergine
-- Celebrity Salad authored wordmark
-- Physical card/deck language
-- Condensed display typography with the existing body-system stack
-- Light, tactile, playful tone
-- Lemon reserved for the primary content action and winning emphasis
-- Consistent tactile depth: the Ink base extends left and below the face
-
-Decorative ingredient/star artwork is optional rather than structural. Do not use illustration to rescue weak hierarchy, and do not replace authored brand assets with procedurally recreated versions.
+- Plush palette: near-black canvas, white text, lime primary action, midnight secondary surfaces, mint, onion, coral and gold character accents.
+- Authored two-line white rainbow-glow wordmark and original felt characters. Use exact app artwork, not approximations.
+- Inter type roles, luminous card edge and restrained tactile button depth.
+- Source: app release/1.1-final-polish, commit 13dd4c042a2ae9cf616c9f01ef6530496feadae8, PlushDesign.swift and original Plush assets. Shared Material 3 grid and accessibility rules still apply.
 
 ## Adaptive layout
 

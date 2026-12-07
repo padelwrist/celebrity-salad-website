@@ -134,6 +134,7 @@ const CONSENT_AND_ANALYTICS = `<style id="celebrity-salad-cookie-consent-styles"
 </script>`;
 
 const SITE_FOUNDATION_STYLES = '<link rel="stylesheet" href="/assets/m3-audit.css">';
+const PLUSH_BRAND_STYLES = '<link rel="stylesheet" href="/assets/plush-brand.css">';
 const SITE_FAMILY_SCRIPT = '<script src="/assets/site-family.js" defer></script>';
 const APP_STORE_BANNER = '<meta name="apple-itunes-app" content="app-id=6811644325">';
 const APP_STORE_FOOTER_LINK = '<a href="https://apps.apple.com/us/app/celebrity-salad-party-game/id6811644325" target="_blank" rel="noopener noreferrer" data-app-store-cta>Get the app</a>';
@@ -152,8 +153,15 @@ export default {
         element(element) {
           element.prepend(CONSENT_AND_ANALYTICS, { html: true });
           element.append(SITE_FOUNDATION_STYLES, { html: true });
+          element.append(PLUSH_BRAND_STYLES, { html: true });
           element.append(SITE_FAMILY_SCRIPT, { html: true });
           element.append(APP_STORE_BANNER, { html: true });
+        },
+      })
+      .on('link[rel="icon"]', {
+        element(element) {
+          element.setAttribute('href', '/assets/plush/lettuce.jpg');
+          element.setAttribute('type', 'image/jpeg');
         },
       })
       .on('footer nav', {
