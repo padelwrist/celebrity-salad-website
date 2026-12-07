@@ -1,0 +1,20 @@
+(() => {
+const event=(name,params={})=>{if(typeof window.celebritySaladTrack==='function')window.celebritySaladTrack(name,params)};
+document.querySelectorAll('[data-festive-generator]').forEach(tool=>{
+const list=[...document.querySelectorAll('article.article ul.names li')].map(e=>e.textContent.trim()).filter(Boolean);
+const unique=[...new Set(list)]; const output=tool.querySelector('[data-results]'),status=tool.querySelector('[data-status]'),count=tool.querySelector('[data-count]');let selected=[];
+function shuffle(){const pool=[...unique];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}selected=pool.slice(0,Number(count.value));output.replaceChildren(...selected.map(name=>{const span=document.createElement('span');span.textContent=name;return span}));status.textContent=selected.length+' prompts ready.';}
+shuffle();
+tool.querySelector('[data-shuffle]').addEventListener('click',()=>{shuffle();event('festive_tool_use',{tool:tool.dataset.festiveGenerator,action:'shuffle'})});
+count.addEventListener('change',shuffle);
+tool.querySelector('[data-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(selected.join('\n'));status.textContent='Copied '+selected.length+' prompts.';event('festive_tool_use',{tool:tool.dataset.festiveGenerator,action:'copy'})}catch{status.textContent='Copy unavailable. Select the prompts manually or print cards.'}});
+tool.querySelector('[data-print]').addEventListener('click',()=>{tool.classList.add('printing');document.body.classList.add('print-festive');event('festive_tool_use',{tool:tool.dataset.festiveGenerator,action:'print'});window.print()});
+window.addEventListener('afterprint',()=>{tool.classList.remove('printing');document.body.classList.remove('print-festive')});
+});
+document.querySelectorAll('[data-game-finder]').forEach(f=>{
+const choices={guess:['Celebrity Salad','For 4–12 players, use one shared iPhone or iPad for three team guessing rounds.','/christmas-party-game/','Explore the free game'],seated:['Christmas celebrity quiz','Read the questions aloud and score answers while seated.','/christmas-celebrity-quiz/','Play the quiz'],quick:['Festive categories','Name Christmas films, food or songs without repeats. No equipment needed.','/last-minute-christmas-games/','See quick game ideas'],small:['Christmas Who Am I?','For two or three, take turns guessing a hidden festive identity.','/christmas-who-am-i-names/','Try the name picker'],large:['Team Christmas quiz','For 13 or more, use table teams or a quiz rather than exceeding the app’s 12-player limit.','/christmas-celebrity-quiz/','Play the quiz']};
+f.querySelector('[data-find]').addEventListener('click',()=>{const group=f.querySelector('[data-group]').value,style=f.querySelector('[data-style]').value;const [name,detail,url,label]=choices[style==='guess'&&group!=='supported'?group:style];f.querySelector('[data-recommendation]').textContent=name;f.querySelector('[data-explanation]').textContent=detail;const a=f.querySelector('[data-next]');a.href=url;a.textContent=label;event('festive_tool_use',{tool:'game_finder',action:'recommend'})});
+});
+const score=document.querySelector('[data-quiz-score]');
+if(score){const answers=[...document.querySelectorAll('article.article ol li details')];const boxes=answers.map((answer,i)=>{const label=document.createElement('label');label.className='quiz-mark';const box=document.createElement('input');box.type='checkbox';label.append(box,document.createTextNode(' Mark question '+(i+1)+' correct'));answer.after(label);return box});const update=()=>{score.querySelector('[data-score]').textContent=boxes.filter(b=>b.checked).length+' / '+boxes.length+' correct'};boxes.forEach(box=>box.addEventListener('change',update));score.querySelector('[data-reset-score]').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);update()});update();}
+})();

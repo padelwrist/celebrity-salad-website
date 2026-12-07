@@ -63,6 +63,28 @@ try {
         if(colours.some(a=>a.colour!==((a.current||a.hover||a.focus)?'rgb(201, 255, 59)':'rgb(250, 249, 252)')))errors.push('Inconsistent navigation colours: '+JSON.stringify(colours));
         const brandBox=await page.locator('header .brand').boundingBox();
         if(!brandBox||brandBox.width<(width<600?170:width<840?185:215)||brandBox.y<12)errors.push('Header wordmark size or top padding');
+        if(await page.locator('[data-festive-generator]').count()){
+          const tool=page.locator('[data-festive-generator]');
+          const count=Number(await tool.locator('[data-count]').inputValue());
+          await tool.locator('[data-shuffle]').click();
+          const prompts=await tool.locator('[data-results] span').allTextContents();
+          if(prompts.length!==count||new Set(prompts).size!==count)errors.push('Generator prompt count or uniqueness');
+        }
+        if(await page.locator('[data-game-finder]').count()){
+          const f=page.locator('[data-game-finder]');
+          await f.locator('[data-group]').selectOption('large'); await f.locator('[data-find]').click();
+          if((await f.locator('[data-recommendation]').textContent())!=='Team Christmas quiz')errors.push('Finder exceeds player limit');
+          await f.locator('[data-group]').selectOption('supported'); await f.locator('[data-find]').click();
+          if((await f.locator('[data-recommendation]').textContent())!=='Celebrity Salad')errors.push('Finder failed supported group');
+        }
+        if(await page.locator('[data-quiz-score]').count()){
+          const boxes=page.locator('.quiz-mark input'); if(await boxes.count()!==24)errors.push('Quiz score count');
+          await boxes.first().check();
+          if(!((await page.locator('[data-score]').textContent()).startsWith('1 / 24')))errors.push('Quiz scoring failed');
+          await page.locator('[data-reset-score]').click();
+          if(await boxes.first().isChecked())errors.push('Quiz reset failed');
+        }
+        await page.evaluate(()=>window.scrollTo(0,0));
         const visual=await page.evaluate(()=>({
           overflow:document.documentElement.scrollWidth>innerWidth+1,
           brokenImages:[...document.images].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src),
