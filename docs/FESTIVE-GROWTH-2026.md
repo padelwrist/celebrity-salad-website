@@ -25,3 +25,13 @@ Search Console, Bing Webmaster, GA4 reporting, App Store Connect and social publ
 
 ## Additional intent coverage
 Game finder on Christmas party games; small groups, Christmas Eve, Christmas Day, no-drinking options and teenage mixed groups expanded in established pages. Christmas Fishbowl intent answered on Christmas Celebrity rules rather than a duplicate page. Press kit is linked globally. The tool does not send selected names or quiz answers to GA4.
+
+## Verified editorial opportunities (7 December 2026)
+- Pocket Gamer: https://www.pocketgamer.com/pages/contact-us/ (reviews@pocketgamer.co.uk). Pitch game review or festive mobile games roundup; include current screenshots and link.
+- 148Apps: https://www.148apps.com/pages/submit-app-review/ (george.bird@148apps.com). Follow published submission requirements.
+- TapSmart: https://www.tapsmart.com/tapsmart-apps/contributions-faq/ (tomjrolfe@intelligenti.com). Pitch UK iPhone/iPad app roundup with artwork and a promo code if appropriate.
+- AppSpy: https://www.appspy.com/pages/contact-us/ (reviews@appspy.com). Include an actual gameplay video if available. Related to Pocket Gamer; avoid duplicate mass outreach.
+These editorial opportunities are verified public submission routes, not guaranteed coverage. No messages sent.
+## Public search baseline
+Visible results for branded/site-specific queries include the home page, Christmas party games, family Christmas games, office Christmas party games and New Year's Eve guide. Generic searches for free one-phone Christmas game apps returned multiple competing products; Celebrity Salad was not prominent in the sampled result set. This is not a rank-tracking report or a benchmark of independent LLM answers.
+Official guidance: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide ; https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/ ; https://developer.apple.com/app-store/custom-product-pages/ ; https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/

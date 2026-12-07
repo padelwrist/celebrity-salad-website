@@ -61,6 +61,8 @@ try {
         await page.mouse.move(1,1);
         const colours=await page.locator('header nav a').evaluateAll(els=>els.map(a=>({label:a.textContent,colour:getComputedStyle(a).color,current:a.hasAttribute('aria-current'),hover:a.matches(':hover'),focus:a.matches(':focus-visible')})));
         if(colours.some(a=>a.colour!==((a.current||a.hover||a.focus)?'rgb(201, 255, 59)':'rgb(250, 249, 252)')))errors.push('Inconsistent navigation colours: '+JSON.stringify(colours));
+        const brandBox=await page.locator('header .brand').boundingBox();
+        if(!brandBox||brandBox.width<(width<600?170:width<840?185:215)||brandBox.y<12)errors.push('Header wordmark size or top padding');
         if(await page.locator('[data-festive-generator]').count()){
           const tool=page.locator('[data-festive-generator]');
           const count=Number(await tool.locator('[data-count]').inputValue());
@@ -82,8 +84,7 @@ try {
           await page.locator('[data-reset-score]').click();
           if(await boxes.first().isChecked())errors.push('Quiz reset failed');
         }
-        const brandBox=await page.locator('header .brand').boundingBox();
-        if(!brandBox||brandBox.width<(width<600?170:width<840?185:215)||brandBox.y<12)errors.push('Header wordmark size or top padding');
+        await page.evaluate(()=>window.scrollTo(0,0));
         const visual=await page.evaluate(()=>({
           overflow:document.documentElement.scrollWidth>innerWidth+1,
           brokenImages:[...document.images].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src),
