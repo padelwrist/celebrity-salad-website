@@ -68,6 +68,13 @@ try {
           const prompts=await tool.locator('[data-results] span').allTextContents();
           if(prompts.length!==count||new Set(prompts).size!==count)errors.push('Generator prompt count or uniqueness');
         }
+        if(await page.locator('[data-game-finder]').count()){
+          const f=page.locator('[data-game-finder]');
+          await f.locator('[data-group]').selectOption('large'); await f.locator('[data-find]').click();
+          if((await f.locator('[data-recommendation]').textContent())!=='Team Christmas quiz')errors.push('Finder exceeds player limit');
+          await f.locator('[data-group]').selectOption('supported'); await f.locator('[data-find]').click();
+          if((await f.locator('[data-recommendation]').textContent())!=='Celebrity Salad')errors.push('Finder failed supported group');
+        }
         if(await page.locator('[data-quiz-score]').count()){
           const boxes=page.locator('.quiz-mark input'); if(await boxes.count()!==24)errors.push('Quiz score count');
           await boxes.first().check();

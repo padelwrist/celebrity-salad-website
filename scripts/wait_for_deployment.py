@@ -36,7 +36,7 @@ def main():
             favicon = fetch(HOST + "/favicon.svg?v=plush-2")
             if b"Celebrity Salad lettuce" not in favicon or b"<rect" in favicon:
                 raise RuntimeError("Production transparent favicon not yet deployed")
-            if b"festive-tools.js?v=1" not in home or b'Christmas starts with a little chaos' not in home:
+            if b"festive-tools.js?v=2" not in home or b'Christmas starts with a little chaos' not in home:
                 raise RuntimeError("Festive growth campaign not yet deployed")
             if b"data-festive-generator" not in fetch(HOST + "/christmas-celebrity-name-ideas/"):
                 raise RuntimeError("Festive generator not yet deployed")

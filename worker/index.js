@@ -145,7 +145,7 @@ const CONSENT_AND_ANALYTICS = `<style id="celebrity-salad-cookie-consent-styles"
 
 const SITE_FOUNDATION_STYLES = '<link rel="stylesheet" href="/assets/m3-audit.css">';
 const PLUSH_BRAND_STYLES = '<link rel="stylesheet" href="/assets/plush-brand.css?v=festive-growth-1">';
-const FESTIVE_TOOLS_SCRIPT = '<script src="/assets/festive-tools.js?v=1" defer></script>';
+const FESTIVE_TOOLS_SCRIPT = '<script src="/assets/festive-tools.js?v=2" defer></script>';
 const SITE_FAMILY_SCRIPT = '<script src="/assets/site-family.js?v=nav-centred-3" defer></script>';
 const APP_STORE_BANNER = '<meta name="apple-itunes-app" content="app-id=6811644325">';
 const APP_STORE_FOOTER_LINK = '<a href="https://apps.apple.com/app/id6811644325" target="_blank" rel="noopener noreferrer" data-app-store-cta>Get the app</a>';
@@ -189,12 +189,12 @@ export default {
       })
       .on('footer nav', {
         element(element) {
-          element.append(APP_STORE_FOOTER_LINK, { html: true });
+          element.append('<a href="/press/">Press</a>' + APP_STORE_FOOTER_LINK, { html: true });
         },
       })
       .on('footer .footer-inner > div', {
         element(element) {
-          element.append(APP_STORE_FOOTER_LINK, { html: true });
+          element.append('<a href="/press/">Press</a>' + APP_STORE_FOOTER_LINK, { html: true });
         },
       })
       .transform(response);

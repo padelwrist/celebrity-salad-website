@@ -22,3 +22,6 @@ Community: disclose developer affiliation; post only where self-promotion rules 
 Record date, provider, region, query, brand mention, recommendation, cited URL, factual accuracy, competitors. Queries: free Christmas party apps; one iPhone Christmas games; Christmas celebrity guessing game; party games for eight adults; digital Fishbowl; no-prep Christmas games; New Year's Eve party game apps. Search engine indexing is not guaranteed. Do not fabricate model results.
 ## External access
 Search Console, Bing Webmaster, GA4 reporting, App Store Connect and social publishing require authenticated accounts. No credentials or actual campaign IDs are present. No external pitches sent or posts published. No paid spend authorised.
+
+## Additional intent coverage
+Game finder on Christmas party games; small groups, Christmas Eve, Christmas Day, no-drinking options and teenage mixed groups expanded in established pages. Christmas Fishbowl intent answered on Christmas Celebrity rules rather than a duplicate page. Press kit is linked globally. The tool does not send selected names or quiz answers to GA4.
