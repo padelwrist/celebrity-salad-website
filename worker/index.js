@@ -158,10 +158,17 @@ export default {
           element.append(APP_STORE_BANNER, { html: true });
         },
       })
+      .on('header nav', {
+        element(element) {
+          element.setAttribute('class', 'site-nav');
+          element.setAttribute('aria-label', 'Primary navigation');
+          element.setInnerContent("<a href=\"/#how-it-works\">How it works</a><a href=\"/#packs\">Packs</a><a href=\"/how-to-play-celebrity-salad/\">Rules</a><a href=\"/guides/\">Guides</a>", {html:true});
+        },
+      })
       .on('link[rel="icon"]', {
         element(element) {
-          element.setAttribute('href', '/assets/plush/lettuce.jpg');
-          element.setAttribute('type', 'image/jpeg');
+          element.setAttribute('href', '/favicon.svg?v=plush-2');
+          element.setAttribute('type', 'image/svg+xml');
         },
       })
       .on('footer nav', {

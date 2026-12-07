@@ -22,7 +22,7 @@ document.documentElement.classList.add('js');
 
   function markCurrentNavigation(nav) {
     nav.querySelectorAll('a').forEach((link) => link.removeAttribute('aria-current'));
-    if (isGuides) nav.querySelector('a[href="/guides/"]')?.setAttribute('aria-current', 'page');
+    if (isGuides || (!isHome && !isPrivacy && !is404 && !path.startsWith('/how-to-play-celebrity-salad'))) nav.querySelector('a[href="/guides/"]')?.setAttribute('aria-current', 'page');
     else if (isPrivacy) nav.querySelector('a[href="/privacy/"]')?.setAttribute('aria-current', 'page');
     else if (path === '/how-to-play-celebrity-salad/' || path === '/how-to-play-celebrity-salad') nav.querySelector('a[href="/how-to-play-celebrity-salad/"]')?.setAttribute('aria-current', 'page');
   }

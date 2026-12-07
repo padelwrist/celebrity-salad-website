@@ -29,6 +29,10 @@ try {
           if(path==='/') await page.screenshot({path:'qa-output/consent-'+width+'.png'});
           await reject.click();
         }
+        const links=await page.locator('header nav a').evaluateAll(els=>els.map(a=>[a.textContent.trim(),a.getAttribute('href')]));
+        if(JSON.stringify(links)!==JSON.stringify([['How it works','/#how-it-works'],['Packs','/#packs'],['Rules','/how-to-play-celebrity-salad/'],['Guides','/guides/']]))errors.push('Inconsistent primary navigation');
+        const favicon=await page.locator('link[rel="icon"]').first().getAttribute('href');
+        if(favicon!=='/favicon.svg?v=plush-2')errors.push('Incorrect favicon');
         if(width<600){
           // The accessible name changes from Open to Close after activation;
           // keep the same stable locator for the state assertions.
@@ -47,6 +51,8 @@ try {
           const rows=await page.locator('.v3-round').evaluateAll(els=>els.map(e=>Math.round(e.getBoundingClientRect().top)));
           if(rows.length!==3||new Set(rows).size!==1)errors.push('Desktop round cards do not share a row');
         }
+        const colours=await page.locator('header nav a').evaluateAll(els=>els.map(a=>({colour:getComputedStyle(a).color,current:a.hasAttribute('aria-current')})));
+        if(colours.some(a=>a.colour!==(a.current?'rgb(201, 255, 59)':'rgb(250, 249, 252)')))errors.push('Inconsistent navigation colours');
         const brandBox=await page.locator('header .brand').boundingBox();
         if(!brandBox||brandBox.width<(width<600?170:width<840?185:215)||brandBox.y<12)errors.push('Header wordmark size or top padding');
         const visual=await page.evaluate(()=>({
